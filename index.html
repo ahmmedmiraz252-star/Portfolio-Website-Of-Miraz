@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Your Name</title>
+  <meta name="description" content="Personal portfolio - Developer & Creative" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#hero" class="text-xl font-bold text-gray-900 dark:text-white">Portfolio</a>
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">About</a>
+          <a href="#skills" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">Skills</a>
+          <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">Projects</a>
+          <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">Contact</a>
+          <button id="theme-toggle" type="button" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition" aria-label="Toggle dark mode">
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" fill-rule="evenodd"/></svg>
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 md:hidden">
+          <button id="theme-toggle-mobile" type="button" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700" aria-label="Toggle dark mode">
+            <svg id="icon-sun-m" class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" fill-rule="evenodd"/></svg>
+            <svg id="icon-moon-m" class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          </button>
+          <button id="menu-toggle" type="button" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 md:hidden" aria-label="Open menu">
+            <svg class="w-6 h-6 menu-open" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg class="w-6 h-6 menu-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-gray-200 dark:border-gray-800 pt-2">
+        <a href="#about" class="block py-2 text-gray-600 dark:text-gray-300">About</a>
+        <a href="#skills" class="block py-2 text-gray-600 dark:text-gray-300">Skills</a>
+        <a href="#projects" class="block py-2 text-gray-600 dark:text-gray-300">Projects</a>
+        <a href="#contact" class="block py-2 text-gray-600 dark:text-gray-300">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-4 pt-20 pb-12">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 dark:from-indigo-600 dark:to-purple-700 flex items-center justify-center text-4xl font-bold text-white shadow-xl ring-4 ring-white/20 dark:ring-gray-800/50">
+          <!-- Replace with your image: <img src="images/avatar.jpg" alt="Your Name" class="w-full h-full rounded-full object-cover" /> -->
+          A
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">Your Name</h1>
+        <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+          Short bio: I build web apps and love clean code. Frontend enthusiast & problem solver.
+        </p>
+        <a href="#contact" class="inline-block px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl transition">
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 px-4 bg-white dark:bg-gray-800/50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">About Me</h2>
+        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center">
+          I'm a developer focused on building fast, accessible, and user-friendly web experiences. 
+          I enjoy turning ideas into reality with code and learning new technologies along the way.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">Skills</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="w-12 h-12 mb-2" />
+            <span class="font-medium text-gray-700 dark:text-gray-200">JavaScript</span>
+          </div>
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="w-12 h-12 mb-2" />
+            <span class="font-medium text-gray-700 dark:text-gray-200">HTML5</span>
+          </div>
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original-wordmark.svg" alt="Tailwind" class="w-12 h-12 mb-2" />
+            <span class="font-medium text-gray-700 dark:text-gray-200">Tailwind</span>
+          </div>
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="w-12 h-12 mb-2" />
+            <span class="font-medium text-gray-700 dark:text-gray-200">React</span>
+          </div>
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-gray-800 shadow-md hover:shadow-lg transition">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="w-12 h-12 mb-2" />
+            <span class="font-medium text-gray-700 dark:text-gray-200">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 px-4 bg-white dark:bg-gray-800/50">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-12 text-center">Projects</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <article class="rounded-2xl bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-lg hover:shadow-xl transition">
+            <div class="h-40 bg-gradient-to-br from-indigo-400 to-purple-500 dark:from-indigo-600 dark:to-purple-700"></div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Project One</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Short description of the project and what it does.</p>
+              <div class="flex gap-3">
+                <a href="#" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Live</a>
+                <a href="#" class="text-gray-600 dark:text-gray-400 font-medium hover:underline">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-lg hover:shadow-xl transition">
+            <div class="h-40 bg-gradient-to-br from-emerald-400 to-teal-500 dark:from-emerald-600 dark:to-teal-700"></div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Project Two</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Another project description with tech stack and outcome.</p>
+              <div class="flex gap-3">
+                <a href="#" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Live</a>
+                <a href="#" class="text-gray-600 dark:text-gray-400 font-medium hover:underline">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="rounded-2xl bg-gray-50 dark:bg-gray-800 overflow-hidden shadow-lg hover:shadow-xl transition sm:col-span-2 lg:col-span-1">
+            <div class="h-40 bg-gradient-to-br from-amber-400 to-orange-500 dark:from-amber-600 dark:to-orange-700"></div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Project Three</h3>
+              <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Third project with link and repo.</p>
+              <div class="flex gap-3">
+                <a href="#" class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline">Live</a>
+                <a href="#" class="text-gray-600 dark:text-gray-400 font-medium hover:underline">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-4">
+      <div class="max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">Contact</h2>
+        <form id="contact-form" class="space-y-6 bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-lg">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
+            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition resize-none" placeholder="Your message"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl transition">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 px-4 border-t border-gray-200 dark:border-gray-800 text-center text-gray-500 dark:text-gray-400 text-sm">
+    © <span id="year"></span> Your Name. All rights reserved.
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
